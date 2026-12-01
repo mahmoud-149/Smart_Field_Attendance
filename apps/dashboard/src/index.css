@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-canvas: 243 245 244; --c-panel: 255 255 255; --c-line: 220 227 225;
+  --c-ink: 20 33 31; --c-ink-soft: 66 84 81; --c-ink-mute: 104 122 119;
+  --c-brand: 15 92 90; --c-brand-soft: 220 238 236; --c-brand-fg: 255 255 255;
+  --c-ochre: 168 107 20; --c-ochre-soft: 250 238 214;
+  --c-ok: 18 118 72; --c-ok-soft: 220 242 230;
+  --c-warn: 160 98 8; --c-warn-soft: 252 240 210;
+  --c-bad: 178 46 34; --c-bad-soft: 252 226 222;
+  --c-info: 30 90 160; --c-info-soft: 224 236 250;
+  color-scheme: light;
+}
+.dark {
+  --c-canvas: 12 19 18; --c-panel: 19 29 28; --c-line: 42 58 56;
+  --c-ink: 232 240 238; --c-ink-soft: 172 190 186; --c-ink-mute: 128 146 142;
+  --c-brand: 70 186 178; --c-brand-soft: 22 52 50; --c-brand-fg: 6 24 23;
+  --c-ochre: 232 176 80; --c-ochre-soft: 58 44 20;
+  --c-ok: 96 204 144; --c-ok-soft: 20 48 36;
+  --c-warn: 232 176 80; --c-warn-soft: 58 44 20;
+  --c-bad: 244 126 112; --c-bad-soft: 64 30 28;
+  --c-info: 124 174 238; --c-info-soft: 26 40 62;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; font-size: 14px; }
+* { @apply border-line; }
+:focus-visible { outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px; border-radius: 4px; }
+::selection { background: rgb(var(--c-brand) / 0.25); }
+
+@layer components {
+  .card { @apply rounded-lg border bg-panel; }
+  .label { @apply mb-1 block text-xs font-medium text-ink-soft; }
+  .input { @apply w-full rounded-md border bg-panel px-3 py-2 text-sm text-ink placeholder:text-ink-mute disabled:opacity-60; }
+  .input:focus { outline: 2px solid rgb(var(--c-brand)); outline-offset: -1px; }
+  .input-error { border-color: rgb(var(--c-bad)); }
+  .th { @apply whitespace-nowrap border-b bg-canvas px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-soft; }
+  .td { @apply border-b px-3 py-2.5 align-middle; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+.map-box { min-height: 280px; }
+@media print { aside, header { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
