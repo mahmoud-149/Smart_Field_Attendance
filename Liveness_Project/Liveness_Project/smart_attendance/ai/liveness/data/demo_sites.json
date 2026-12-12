@@ -1,0 +1,4 @@
+[
+  {"site_id": "SITE-A", "name": "Demo Site A", "lat": 30.0000, "lon": 31.2000, "radius_m": 150, "active": true},
+  {"site_id": "SITE-B", "name": "Demo Site B", "lat": 30.0500, "lon": 31.3000, "radius_m": 200, "active": true}
+]
