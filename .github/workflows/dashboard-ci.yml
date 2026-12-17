@@ -2,7 +2,7 @@ name: ci
 on:
   push:
     branches:
-      - test
+      - dev
 jobs:
   build:
     runs-on: ubuntu-latest
