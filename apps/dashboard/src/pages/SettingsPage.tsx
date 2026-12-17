@@ -78,7 +78,7 @@ export default function SettingsPage() {
             { label: 'Google Maps key', value: hasMapsKey() ? <Badge tone="ok">Configured</Badge> : <Badge tone="warn">Missing</Badge> }, { label: 'Backend integration', value: isMockMode() ? 'Not connected (mock mode)' : 'Enabled' },
           ]} />
           <div className="mt-3 flex items-center gap-3"><Button size="sm" onClick={testApi}>Test API connection</Button>{ping && <span className="text-xs text-ink-soft">{ping}</span>}</div>
-          {isMockMode() && <p className="mt-2 text-xs text-ink-mute">In mock mode the dashboard does not call the backend, so a test here only shows whether something answers at the configured URL.</p>}
+          {isMockMode() && <p className="mt-2 text-xs text-ink-mute">In mock mode the dashboard doees not call the backend, so a test here only shows whether something answers at the configured URL.</p>}
         </Card>
         {isMockMode() && (
           <Card title="Demo data">
