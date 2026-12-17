@@ -25,4 +25,5 @@ jobs:
           context: ./apps/dashboard                # Path to dashboard folder
           file: ./apps/dashboard/Dockerfile         # Dockerfile location
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/appointy-frontend:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/smart_field_attendance_dashboard:latest
+          
